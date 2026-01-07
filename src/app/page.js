@@ -1,63 +1,123 @@
+"use client"
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [number1, setNumber1] = useState("");
+  const [number2, setNumber2] = useState("");
+  const [result, setResult] = useState(null);
+  const [method, setMethod] = useState(null);
+  const [history, setHistory] = useState([null]);
+
+  const addition = ()=>{
+    const add = parseInt(number1) + parseInt(number2);
+    setResult(add);
+    const output = `${number1} + ${number2} = ${add}`;
+    setHistory(prev => [...prev, output]);
+  }
+
+  const substraction = ()=>{
+    const sub = parseInt(number1) - parseInt(number2);
+    setResult(sub);
+    const output = `${number1} - ${number2} = ${sub}`;
+    setHistory(prev => [...prev, output]);
+  }
+
+  const modular = ()=>{
+    const mod = parseInt(number1) % parseInt(number2);
+    setResult(mod);
+    const output = `${number1} % ${number2} = ${mod}`;
+    setHistory(prev => [...prev, output]);
+  }
+
+  const division = ()=>{
+    const divide = parseInt(number1) / parseInt(number2);
+    setResult(divide);
+    const output = `${number1} / ${number2} = ${divide}`;
+    setHistory(prev => [...prev, output]);
+  }
+
+  const calculation =()=>{
+    if(method=="addition"){
+      addition()
+    }else if(method=="substraction"){
+      substraction()
+    }else if(method=="modular"){
+      modular()
+    }else if(method=="division"){
+      division()
+    }
+  }
+
+  const reset = () =>{
+    setNumber1("");
+    setNumber2("");
+    setMethod(null);
+    setResult(null);
+    setHistory([null]);
+  }
+
+  useEffect(() => {
+    console.log("Method:", method);
+    console.log("Result:", result);
+    console.log("History:", history);
+  }, [result, method, history]);
+
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div>
+          <div className="border rounded">
+            <form>
+              <div>
+                <div className="flex justify-items-between">
+                 <div className="border w-75 m-4 rounded hover:bg-gray-100">
+                  <input type="button" value={"="} onClick={calculation} />
+                  </div>
+                 <div className="border w-75 m-4 rounded">
+                  <input type="button" value={"AC"} onClick={reset}/>  
+                 </div>
+               </div>
+                {/* enter 2 numbers */}
+               <div className="flex justify-items-between">
+                 <div className="border rounded w-75 m-4 hover:bg-gray-100">
+                  <input type="number" value={number1} onChange={(e) => setNumber1(e.target.value)}  />
+                  </div>
+                 <div className="border rounded w-75 m-4 hover:bg-gray-100">
+                  <input type="number" value={number2} onChange={(e) => setNumber2(e.target.value)}/>  
+                 </div>
+               </div>
+
+               <div className="flex justify-items-between">
+                {/* addition */}
+                 <div className="border w-25 m-4 rounded hover:bg-gray-100">
+                  <input type="button" value={"+"} onClick={(e) => setMethod("addition")}  />
+                 </div>
+                 {/* substraction */}
+                 <div className="border w-25 m-4 rounded hover:bg-gray-100">
+                  <input type="button" value={"-"} onClick={(e) => setMethod("substraction")}  />
+                 </div>
+                 {/* modular */}
+                 <div className="border w-25 m-4 rounded hover:bg-gray-100">
+                  <input type="button" value={"%"} onClick={(e) => setMethod("modular")}  />
+                 </div>
+                 {/* division */}
+                 <div className="border w-25 m-4 rounded hover:bg-gray-100">
+                  <input type="button" value={"/"} onClick={(e) => setMethod("division")}/>  
+                 </div>
+               </div>
+
+                {/* result */}
+                <div className="flex justify-items-center border rounded ms-4 me-4 mt-4 h-7 bg-primary hover:bg-gray-100">
+                  <h3>{result}</h3>
+                </div>
+                {/* history */}
+                <div className="border rounded h-75 ms-4 me-4 mb-4 hover:bg-gray-100">{history.map((item, index) => <div key={index}>{item}</div>)}</div>
+
+              </div>
+            </form>
+          </div>
         </div>
       </main>
     </div>
